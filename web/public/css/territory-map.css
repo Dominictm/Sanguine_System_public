@@ -1,0 +1,317 @@
+.territory-toolbar,
+.territory-import form,
+.territory-editor {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-sm);
+}
+
+.territory-toolbar :is(button, input),
+.territory-import :is(button, input),
+.territory-list button {
+  min-block-size: 44px;
+  font-size: var(--fs-sm);
+}
+
+.territory-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 25%);
+  gap: var(--sp-md);
+}
+
+.territory-workspace[hidden] {
+  display: none;
+}
+
+.territory-workspace:has([data-map-political-details]:not([hidden])) {
+  grid-template-columns: minmax(150px, 19%) minmax(0, 1fr) minmax(180px, 24%);
+}
+
+.territory-workspace:has([data-map-political-details]:not([hidden])) .territory-list {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.territory-workspace:has([data-map-political-details]:not([hidden])) .territory-canvas {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.territory-canvas {
+  min-block-size: min(60dvh, 520px);
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+  isolation: isolate;
+}
+
+.territory-canvas:focus:not(:focus-visible),
+.territory-canvas .leaflet-marker-icon:focus:not(:focus-visible),
+.territory-canvas .leaflet-overlay-pane path:focus {
+  outline: none;
+}
+
+.territory-canvas .leaflet-overlay-pane path.leaflet-interactive:focus-visible {
+  fill-opacity: 0.65;
+}
+
+.territory-list {
+  max-block-size: min(60dvh, 520px);
+  overflow: auto;
+}
+
+.territory-list ul {
+  margin: 0;
+  padding: var(--sp-xs);
+  list-style: none;
+}
+
+.territory-list button {
+  inline-size: 100%;
+  text-align: start;
+  background: var(--bg3);
+  color: var(--text);
+  border: 1px solid var(--border2);
+}
+
+.territory-list button[aria-pressed="true"] {
+  background: var(--bg2);
+  font-weight: bold;
+}
+
+[data-map-domains] {
+  margin-block-start: var(--sp-md);
+}
+
+[data-map-boundary] {
+  margin-block-end: var(--sp-md);
+}
+
+[data-map-boundary] p {
+  color: var(--text2);
+  font-size: var(--fs-sm);
+}
+
+[data-map-boundary-impact] {
+  flex-basis: 100%;
+  margin-block: 0;
+  max-block-size: 12rem;
+  overflow: auto;
+}
+
+.territory-editor {
+  margin-block-start: var(--sp-md);
+  padding: var(--sp-md);
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+}
+
+.territory-editor[hidden] {
+  display: none;
+}
+
+.territory-editor :is(input, textarea, select) {
+  display: block;
+  max-inline-size: 100%;
+}
+
+.territory-coordinates {
+  flex-basis: 100%;
+}
+
+.territory-coordinates #territory-coordinate-help {
+  display: block;
+  color: var(--text2);
+  font-size: var(--fs-sm);
+}
+
+.territory-coordinates textarea {
+  inline-size: min(100%, 36ch);
+  font-family: monospace;
+}
+
+.territory-canvas.territory-drawing {
+  cursor: crosshair;
+}
+
+.territory-canvas.territory-panning,
+.territory-canvas.territory-panning .leaflet-interactive {
+  cursor: grabbing;
+}
+
+.territory-vertex {
+  background: var(--bg3);
+  border: 3px solid var(--accent-strong);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+[data-map-markers] {
+  margin-block-end: var(--sp-md);
+}
+
+.territory-marker::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: var(--accent-strong);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--text), 0 2px 6px var(--bg);
+  border-radius: 50% 50% 50% 0;
+  box-sizing: border-box;
+  rotate: -45deg;
+}
+
+.territory-drawing .territory-marker.leaflet-interactive {
+  pointer-events: none;
+}
+
+.territory-marker-risk::after,
+.territory-marker-strategic::after {
+  content: "◆";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  color: var(--bg);
+}
+
+.territory-marker-risk::after {
+  content: "!";
+}
+
+.territory-marker-cluster {
+  display: grid;
+  place-items: center;
+  background: var(--bg3);
+  border: 2px solid var(--accent-strong);
+  border-radius: 50%;
+  color: var(--text);
+  font-weight: bold;
+}
+
+.territory-canvas .leaflet-popup-content-wrapper,
+.territory-canvas .leaflet-popup-tip {
+  background: var(--bg3);
+  color: var(--text);
+}
+
+.territory-marker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-xs);
+  margin-block-start: var(--sp-xs);
+}
+
+.territory-import {
+  margin-block-start: var(--sp-md);
+  padding: var(--sp-md);
+  border: 1px solid var(--border2);
+}
+
+.territory-import form {
+  margin-block-start: var(--sp-sm);
+}
+
+.territory-import label {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.territory-import input {
+  display: block;
+  max-inline-size: 100%;
+}
+
+[data-map-political-controls] {
+  margin-block: var(--sp-md);
+}
+
+[data-map-political-controls] ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-sm);
+  padding: 0;
+  list-style: none;
+}
+
+[data-map-political-controls] li::before {
+  content: "";
+  display: inline-block;
+  inline-size: 0.8em;
+  block-size: 0.8em;
+  margin-inline-end: var(--sp-xs);
+  background: var(--territory-key-color);
+  border-radius: 50%;
+}
+
+[data-map-political-details],
+[data-map-analytics],
+[data-map-politics] {
+  padding: var(--sp-md);
+  margin-block-start: var(--sp-md);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-md);
+}
+
+[data-map-politics] {
+  flex-basis: 100%;
+}
+
+[data-map-politics-fields] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--sp-sm);
+  margin-block-start: var(--sp-sm);
+}
+
+[data-map-politics-fields] :is(input, select, textarea) {
+  inline-size: 100%;
+}
+
+[data-map-analytics] svg {
+  display: block;
+  inline-size: 100%;
+  margin-block: var(--sp-sm);
+}
+
+[data-map-analytics] :is(th, td) {
+  padding: var(--sp-xs) var(--sp-sm);
+  text-align: start;
+}
+
+[data-map-political-details] {
+  align-self: start;
+  max-block-size: min(60dvh, 520px);
+  margin-block-start: 0;
+  overflow: auto;
+}
+
+#territory-map-panel:fullscreen {
+  padding: var(--sp-md);
+  background: var(--bg);
+  color: var(--text);
+  overflow: auto;
+}
+
+.territory-canvas .leaflet-tooltip,
+.territory-canvas .leaflet-control-attribution,
+.territory-canvas .leaflet-bar a {
+  background: var(--bg3);
+  color: var(--text);
+}
+
+@media (max-width: 767px) {
+  .territory-workspace,
+  .territory-workspace:has([data-map-political-details]:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .territory-workspace:has([data-map-political-details]:not([hidden])) :is(.territory-list, .territory-canvas) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
